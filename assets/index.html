@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mac-para-organizer — tidy a messy Mac, safely</title>
+<style>
+  :root{
+    --bg:#0f1115; --surface:#171a21; --surface2:#1e222b; --line:#2a2f3a;
+    --txt:#e6e9ef; --muted:#9aa3b2; --accent:#7c6cff; --accent2:#34d6b0;
+    --warn:#f0a94c; --danger:#ec5a6b; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:16px/1.65 -apple-system,"SF Pro Text","PingFang SC","Segoe UI",system-ui,sans-serif;
+    background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent2);text-decoration:none}
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  h2{font-size:24px;font-weight:600;margin-bottom:6px;letter-spacing:-.2px}
+  .sub{color:var(--muted);margin-bottom:26px;font-size:15px}
+  code,.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:.9em}
+
+  /* hero */
+  .hero{padding:78px 0 60px;text-align:center}
+  .badge{display:inline-block;font-size:12.5px;color:var(--accent2);background:rgba(52,214,176,.1);
+    border:1px solid rgba(52,214,176,.25);border-radius:999px;padding:5px 13px;margin-bottom:22px}
+  .hero h1{font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-1px;margin-bottom:16px}
+  .hero h1 .g{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 28px}
+  .cta{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-block;padding:11px 20px;border-radius:11px;font-weight:500;font-size:15px;border:1px solid var(--line)}
+  .btn.p{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.s{background:var(--surface);color:var(--txt)}
+
+  /* messy box */
+  .messy{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;color:var(--muted);font-size:14.5px;line-height:1.9}
+  .messy b{color:var(--txt);font-weight:500}
+
+  /* para grid */
+  .para{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .pcard .n{font-family:"SF Mono",monospace;font-size:12.5px;color:var(--accent);font-weight:600}
+  .pcard h3{font-size:16px;font-weight:600;margin:4px 0 4px}
+  .pcard p{font-size:13.5px;color:var(--muted)}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;position:relative}
+  .step .k{font-size:13px;color:var(--accent2);font-weight:600;margin-bottom:5px}
+  .step p{font-size:13.5px;color:var(--muted)}
+
+  /* traps table */
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--surface2);font-weight:600;font-size:13px;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--txt);font-weight:500}
+  td .m{color:var(--muted)}
+
+  /* safety */
+  .safe{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:var(--radius);padding:18px 22px}
+  .safe ul{list-style:none}
+  .safe li{padding:6px 0;font-size:14.5px;color:var(--muted)}
+  .safe li b{color:var(--txt);font-weight:500}
+  .safe li::before{content:"⛔";margin-right:10px}
+
+  /* use */
+  .pre{background:#0b0d11;border:1px solid var(--line);border-radius:11px;padding:14px 16px;font-family:"SF Mono",ui-monospace,monospace;font-size:13.5px;color:#c8d1e0;overflow-x:auto;margin:10px 0}
+  .pre .c{color:#6b7686}
+  .quote{font-size:17px;color:var(--txt);border-left:3px solid var(--accent);padding-left:16px;margin:14px 0;font-style:italic}
+
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+  @media(max-width:560px){.hero h1{font-size:34px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Claude Code / Codex · skill · MIT</span>
+    <h1>Tidy a messy Mac.<br><span class="g">Let an AI do it — safely.</span></h1>
+    <p>Point your agent at a chaotic Mac. It sorts everything into a clean <b style="color:var(--txt)">PARA</b> structure — folder by folder, you approving each step — without breaking apps, touching secrets, or deleting anything you can't get back.</p>
+    <div class="cta">
+      <a class="btn p" href="https://github.com/">View on GitHub →</a>
+      <a class="btn s" href="#use">How to use</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The problem</h2>
+    <p class="sub">Every Mac, after a year:</p>
+    <div class="messy">
+      a <b>147 GB game</b> you stopped playing · a Desktop buried in <b>screenshots</b> and scraper output · the same résumé in <b>five versions</b> · app libraries dumped in <code>~/Movies</code> and <code>~/Documents</code> · an <b>iCloud full of folders you can't even open</b> · <code>Gemini_Generated_Image_4321wt…png</code> × 20.
+    </div>
+    <p class="sub" style="margin-top:18px">You could spend a Saturday on it. Or — a naive agent runs <code>mv</code>/<code>rm</code> and hits <code>Operation not permitted</code>, breaks a venv, or deletes a court document. This skill is the playbook that does it <b style="color:var(--txt)">right</b>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The structure — PARA</h2>
+    <p class="sub">Sort by how soon you'll act on it, not by topic. Names localize freely.</p>
+    <div class="para">
+      <div class="pcard"><div class="n">01_</div><h3>Projects</h3><p>active, time-bound work</p></div>
+      <div class="pcard"><div class="n">02_</div><h3>Areas</h3><p>ongoing responsibilities</p></div>
+      <div class="pcard"><div class="n">03_</div><h3>Resources</h3><p>reference material</p></div>
+      <div class="pcard"><div class="n">04_</div><h3>Knowledge</h3><p>notes, prompts, AI cards</p></div>
+      <div class="pcard"><div class="n">90_</div><h3>Archive</h3><p>retired + unused app data</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">One folder at a time. You approve the plan before anything moves.</p>
+    <div class="flow">
+      <div class="step"><div class="k">1 · Survey</div><p>List contents &amp; sizes. Tell user content from app data, dupes, junk.</p></div>
+      <div class="step"><div class="k">2 · Propose</div><p>A plan as a table: what moves, what's deleted, what's flagged.</p></div>
+      <div class="step"><div class="k">3 · Execute</div><p>Move within the volume. Rename by content. Dedupe.</p></div>
+      <div class="step"><div class="k">4 · Verify</div><p>Re-list. Confirm nothing was lost. Report honestly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>It knows the macOS traps</h2>
+    <p class="sub">The reasons a plain <code>mv</code>/<code>rm</code> fails — and the right fix.</p>
+    <table>
+      <tr><th>Trap</th><th>What goes wrong</th><th>The fix</th></tr>
+      <tr><td><b>TCC protection</b></td><td class="m"><code>Operation not permitted</code> on Photos Library, iCloud, app containers</td><td class="m">Full Disk Access → <b>restart the app</b>, or move via Finder</td></tr>
+      <tr><td><b>iCloud "app folders"</b></td><td class="m">they're projections — <code>mv</code>/<code>chflags</code> won't hide them</td><td class="m">System Settings → iCloud → toggle the app off</td></tr>
+      <tr><td><b><code>chflags hidden</code></b></td><td class="m">hide from Finder while the app still works</td><td class="m">for libraries you keep but don't want shown</td></tr>
+      <tr><td><b>Moving a venv</b></td><td class="m">absolute paths bake in — it dies</td><td class="m">recreate: deps → <code>python3 -m venv</code> → reinstall</td></tr>
+      <tr><td><b>MAS apps are root-owned</b></td><td class="m">terminal <code>mv</code> → <code>Permission denied</code></td><td class="m">uninstall via Launchpad / Finder</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it will never do without asking</h2>
+    <div class="safe">
+      <ul>
+        <li>Read/move/delete <b>.env, keys, credentials</b></li>
+        <li>Move/delete <b>legal or ID documents</b> — it surfaces them and stops</li>
+        <li>Run <b>destructive ops</b> (<code>rm -rf</code>, empty Trash, uninstall paid apps, delete cloud data)</li>
+        <li>Reorganize <b>system territory</b> (<code>~/Library</code>, dotfiles, app containers)</li>
+        <li>Edit your <b>agent config</b> (<code>CLAUDE.md</code> / <code>AGENTS.md</code>)</li>
+      </ul>
+    </div>
+    <p class="sub" style="margin-top:16px">Deletes go to the <b style="color:var(--txt)">Trash</b>, never <code>rm -rf</code>. You empty it after reviewing.</p>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <h2>How to use</h2>
+    <p class="sub">Clone it as a skill, then just ask in plain language.</p>
+    <div class="pre"><span class="c"># clone into your Claude Code skills / plugins path</span><br>git clone https://github.com/&lt;you&gt;/mac-para-organizer.git</div>
+    <p class="sub" style="margin:18px 0 4px">Then, in any folder:</p>
+    <div class="quote">“My Mac is a mess — organize my files.”</div>
+    <div class="quote">“Sort out my Desktop and Downloads.”</div>
+    <div class="quote">“Clean up iCloud, it's full.”</div>
+    <p class="sub" style="margin-top:16px">Using Codex or another agent? Point it at <code>SKILL.md</code> + <code>reference/</code> — it's plain Markdown. Organizing by hand? It doubles as a complete manual.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    mac-para-organizer · MIT · built from one real Mac cleanup, generalized so anyone can use it.
+  </div>
+</footer>
+
+</body>
+</html>
